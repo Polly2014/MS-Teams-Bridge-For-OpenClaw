@@ -1,0 +1,10 @@
+# Bridge runtime files
+bridge-state.json
+bridge-config.json
+logs/
+
+# WAM token cache (user-specific)
+.wam-token/
+
+# Optional local .env (may contain LOGIN_HINT)
+.env
