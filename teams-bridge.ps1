@@ -183,7 +183,10 @@ function Resolve-OpenClawToken {
         if (Test-Path $cfgPath) {
             try {
                 $raw = Get-Content $cfgPath -Raw
-                $raw = $raw -replace '(?m)//.*$', '' -replace '/\*[\s\S]*?\*/', ''
+                # Strip block comments but leave // inside strings (e.g. https://) alone.
+                # Only strip // line-comments when they appear outside of quoted strings.
+                $raw = $raw -replace '/\*[\s\S]*?\*/', ''
+                $raw = $raw -replace '(?m)^(\s*)//.*$', ''
                 $cfg = $raw | ConvertFrom-Json
                 $token = $cfg.gateway.auth.token
                 if ($token -and $token -ne "__OPENCLAW_REDACTED__") {
